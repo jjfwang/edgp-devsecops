@@ -22,53 +22,43 @@ spec:
             - name: AWS_REGION
               valueFrom:
                 configMapKeyRef:
-                  name: my-configmap
+                  name: edgp-configmap
                   key: AWS_REGION
             - name: SPRING_PROFILES_ACTIVE
               valueFrom:
                 configMapKeyRef:
-                  name: my-configmap
+                  name: edgp-configmap
                   key: SPRING_PROFILES_ACTIVE
             - name: AUDIT_SQS_URL
               valueFrom:
                 configMapKeyRef:
-                  name: my-configmap
+                  name: edgp-configmap
                   key: AUDIT_SQS_URL
             - name: CLIENT_URL
               valueFrom:
                 configMapKeyRef:
-                  name: my-configmap
+                  name: edgp-configmap
                   key: FRONTEND_URL
             - name: CLIENT_INVITATION_USER_URL
               valueFrom:
                 configMapKeyRef:
-                  name: my-configmap
+                  name: edgp-configmap
                   key: CLIENT_INVITATION_USER_URL
             - name: ADMIN_URL
               valueFrom:
                 configMapKeyRef:
-                  name: my-configmap
-                  key: ADMIN_URL
-            - name: aws_access_key_id
-              valueFrom:
-                secretKeyRef:
-                  name: my-secret
-                  key: aws_edgp_access_key_id
-            - name: aws_secret_key_id
-              valueFrom:
-                secretKeyRef:
-                  name: my-secret
-                  key: aws_edgp_secret_key_id
+                  name: edgp-configmap
+                  key: ADMIN_API_URL
             - name: AWS_ACCESS_KEY_ID
               valueFrom:
                 secretKeyRef:
-                  name: my-secret
-                  key: aws_edgp_access_key_id
+                  name: edgp-secrets
+                  key: AWS_ACCESS_KEY_ID
             - name: AWS_SECRET_ACCESS_KEY
               valueFrom:
                 secretKeyRef:
-                  name: my-secret
-                  key: aws_edgp_secret_key_id
+                  name: edgp-secrets
+                  key: AWS_SECRET_ACCESS_KEY
           resources:
            requests:
              cpu: "50m"
